@@ -1,10 +1,11 @@
-import { Text, View, StyleSheet } from "react-native";
+import { StyleSheet } from "react-native";
+import { App, sayHello } from "react-native-shared";
 
 export default function Index() {
+  console.log(sayHello("World")); // Call a function from KMP
+
   return (
-    <View style={styles.container}>
-      <Text>Edit src/app/index.tsx to edit this screen.</Text>
-    </View>
+    <App style={styles.container}/> // Render a component from KMP
   );
 }
 

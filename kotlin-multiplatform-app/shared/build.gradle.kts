@@ -5,6 +5,11 @@ plugins {
     alias(libs.plugins.androidMultiplatformLibrary)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+    id("dev.rn2kmp") version "0.1.0"
+}
+
+rn2kmp {
+    packageDirectory = file("../../react-native-app/packages/kotlin-multiplatform-app")
 }
 
 kotlin {

@@ -14,11 +14,12 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import dev.rn2kmp.annotations.ReactNativeComponent
+import me.nathanfallet.my_app.shared.generated.resources.Res
+import me.nathanfallet.my_app.shared.generated.resources.compose_multiplatform
 import org.jetbrains.compose.resources.painterResource
 
-import my_app.shared.generated.resources.Res
-import my_app.shared.generated.resources.compose_multiplatform
-
+@ReactNativeComponent
 @Composable
 @Preview
 fun App() {

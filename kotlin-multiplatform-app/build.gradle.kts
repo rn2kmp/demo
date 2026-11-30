@@ -7,3 +7,8 @@ plugins {
     alias(libs.plugins.composeCompiler) apply false
     alias(libs.plugins.kotlinMultiplatform) apply false
 }
+
+allprojects {
+    group = "me.nathanfallet.my_app"
+    version = "1.0.0"
+}
