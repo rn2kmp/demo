@@ -15,6 +15,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   compose: {
+    flex: 1,
     minHeight: 360,
     width: "100%",
   },

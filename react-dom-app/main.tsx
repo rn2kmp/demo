@@ -11,7 +11,7 @@ function Demo() {
       <button onClick={() => setShowCompose(previous => !previous)}>
         {showCompose ? "Unmount Compose" : "Mount Compose"}
       </button>
-      {showCompose && <App style={{ height: 360 }} testID="compose-demo" />}
+      {showCompose && <App style={{ height: 460 }} testID="compose-demo" />}
     </>
   );
 }
