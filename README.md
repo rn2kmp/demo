@@ -133,7 +133,7 @@ Both web hosts use `import { App, sayHello } from "react-native-shared"`. The pa
 `browser` export selects the Kotlin/JS adapter. The native app uses the `react-native` export
 for TurboModules and Fabric. On web, give the Compose host a definite size so its canvas can fit inside it.
 
-The branch uses a `0.3.0-web-SNAPSHOT` of both the compiler and Gradle plugin from Maven local.
+The demo uses RN2KMP `0.3.0` from Maven Central.
 Generate the package once with `./gradlew :shared:generateReactNativeBindings` from the
 `kotlin-multiplatform-app` directory. The same task packages the browser assets. Then install and run
 either host from the repository root.

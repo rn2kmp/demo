@@ -5,7 +5,7 @@ plugins {
     alias(libs.plugins.androidMultiplatformLibrary)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
-    id("dev.rn2kmp") version "0.3.0-web-SNAPSHOT"
+    id("dev.rn2kmp") version "0.3.0"
 }
 
 rn2kmp {
