@@ -12,10 +12,13 @@ rn2kmp {
     packageDirectory = file("../../react-native-app/packages/kotlin-multiplatform-app")
 }
 
+compose.resources {
+    generateResClass = always
+}
+
 kotlin {
     js {
         browser()
-        useEsModules()
     }
     listOf(
         iosArm64(),
@@ -28,11 +31,7 @@ kotlin {
     }
     android {
         namespace = "me.nathanfallet.my_app.shared"
-        compileSdk {
-            version = release(libs.versions.android.compileSdk.get().toInt()) {
-                minorApiLevel = 1
-            }
-        }
+        compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
         compilerOptions {
             jvmTarget = JvmTarget.JVM_11
@@ -50,6 +49,10 @@ kotlin {
         }
     }
     sourceSets {
+        jsMain.dependencies {
+            implementation(libs.compose.web.ui)
+            implementation(libs.compose.web.resources)
+        }
         androidMain.dependencies {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.compose.uiTooling)

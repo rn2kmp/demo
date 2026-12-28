@@ -28,7 +28,6 @@
     },
     "plugins": [
       "expo-router",
-      "./plugins/with-android-compile-sdk-minor.cjs",
       [
         "expo-splash-screen",
         {
