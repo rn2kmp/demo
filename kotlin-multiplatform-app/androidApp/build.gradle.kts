@@ -21,7 +21,11 @@ dependencies {
 
 android {
     namespace = "me.nathanfallet.my_app"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdk {
+        version = release(libs.versions.android.compileSdk.get().toInt()) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "me.nathanfallet.my_app"

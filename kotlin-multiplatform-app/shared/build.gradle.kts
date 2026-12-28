@@ -5,7 +5,7 @@ plugins {
     alias(libs.plugins.androidMultiplatformLibrary)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
-    id("dev.rn2kmp") version "0.1.1"
+    id("dev.rn2kmp") version "0.3.0-web-SNAPSHOT"
 }
 
 rn2kmp {
@@ -13,6 +13,10 @@ rn2kmp {
 }
 
 kotlin {
+    js {
+        browser()
+        useEsModules()
+    }
     listOf(
         iosArm64(),
         iosSimulatorArm64()
@@ -24,7 +28,11 @@ kotlin {
     }
     android {
         namespace = "me.nathanfallet.my_app.shared"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = 1
+            }
+        }
         minSdk = libs.versions.android.minSdk.get().toInt()
         compilerOptions {
             jvmTarget = JvmTarget.JVM_11

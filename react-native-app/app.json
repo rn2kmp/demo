@@ -23,11 +23,12 @@
       "package": "com.anonymous.myapp"
     },
     "web": {
-      "output": "server",
+      "output": "single",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
       "expo-router",
+      "./plugins/with-android-compile-sdk-minor.cjs",
       [
         "expo-splash-screen",
         {
