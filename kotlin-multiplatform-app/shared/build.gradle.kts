@@ -5,14 +5,21 @@ plugins {
     alias(libs.plugins.androidMultiplatformLibrary)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
-    id("dev.rn2kmp") version "0.1.1"
+    id("dev.rn2kmp") version "0.3.0"
 }
 
 rn2kmp {
     packageDirectory = file("../../react-native-app/packages/kotlin-multiplatform-app")
 }
 
+compose.resources {
+    generateResClass = always
+}
+
 kotlin {
+    js {
+        browser()
+    }
     listOf(
         iosArm64(),
         iosSimulatorArm64()
@@ -42,6 +49,10 @@ kotlin {
         }
     }
     sourceSets {
+        jsMain.dependencies {
+            implementation(libs.compose.web.ui)
+            implementation(libs.compose.web.resources)
+        }
         androidMain.dependencies {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.compose.uiTooling)

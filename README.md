@@ -33,7 +33,7 @@ Open your `shared/build.gradle.kts` file and add the rn2kmp plugin:
 
 ```kotlin
 plugins {
-    id("dev.rn2kmp") version "0.1.0" // Use the latest version of the rn2kmp plugin
+    id("dev.rn2kmp") version "0.3.0"
 }
 ```
 
@@ -114,6 +114,50 @@ Finally launch the app using one of those commands:
 npm run android
 npm run ios
 ```
+
+## Run the same package on the web
+
+The demo uses a Kotlin/JS browser target alongside Android and iOS. The Gradle plugin detects it and adds
+a browser entry point when you run `./gradlew :shared:generateReactNativeBindings`. The browser target
+uses Compose UI 1.13 for disposal of embedded viewports. The native targets use the standard Expo SDK setup.
+
+```kotlin
+kotlin {
+    js {
+        browser()
+    }
+}
+```
+
+Both web hosts use `import { App, sayHello } from "react-native-shared"`. The package's
+`browser` export selects the Kotlin/JS adapter. The native app uses the `react-native` export
+for TurboModules and Fabric. On web, give the Compose host a definite size so its canvas can fit inside it.
+
+The demo uses RN2KMP `0.3.0` from Maven Central.
+Generate the package once with `./gradlew :shared:generateReactNativeBindings` from the
+`kotlin-multiplatform-app` directory. The same task packages the browser assets. Then install and run
+either host from the repository root.
+
+### React DOM with Vite
+
+```sh
+npm --prefix react-dom-app install
+npm --prefix react-dom-app run dev
+```
+
+Vite loads the package's generated browser asset module during development and in production.
+
+### React Native Web with Expo
+
+```sh
+npm --prefix react-native-app install
+cd react-native-app
+npx expo export --platform web
+npx expo serve
+```
+
+The export uses Expo Router's single-page output. Metro includes the browser asset module from the
+generated package. Skiko and the packaged Compose resources load from that module in the browser.
 
 Enjoy your Kotlin Multiplatform app integrated with React Native!
 

@@ -23,7 +23,7 @@
       "package": "com.anonymous.myapp"
     },
     "web": {
-      "output": "server",
+      "output": "single",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [

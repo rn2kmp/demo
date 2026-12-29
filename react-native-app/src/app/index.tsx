@@ -1,18 +1,22 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { App, sayHello } from "react-native-shared";
 
 export default function Index() {
-  console.log(sayHello("World")); // Call a function from KMP
-
   return (
-    <App style={styles.container}/> // Render a component from KMP
+    <View style={styles.container}>
+      <Text>{sayHello("React Native")}</Text>
+      <App style={styles.compose} testID="compose-demo" />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
+  },
+  compose: {
+    flex: 1,
+    minHeight: 360,
+    width: "100%",
   },
 });
