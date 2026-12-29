@@ -33,7 +33,7 @@ Open your `shared/build.gradle.kts` file and add the rn2kmp plugin:
 
 ```kotlin
 plugins {
-    id("dev.rn2kmp") version "0.1.0" // Use the latest version of the rn2kmp plugin
+    id("dev.rn2kmp") version "0.3.0"
 }
 ```
 
